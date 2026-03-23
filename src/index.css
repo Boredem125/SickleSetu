@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", sans-serif;
+  
+  --color-bg: #FAF7F2;
+  --color-ink: #0D0D0D;
+  --color-amber: #F5A623;
+  --color-crimson: #C0152A;
+  --color-teal: #00B8A9;
+  --color-pale-teal: #E8FBF9;
+  --color-pale-amber: #FEF3E0;
+  --color-pale-crimson: #FDECEA;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased overflow-x-hidden;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-tight;
+  }
+}
+
+@layer components {
+  .brutalist-card {
+    @apply bg-white border-3 border-ink shadow-[5px_5px_0px_#0D0D0D] transition-all duration-150 rounded-sm;
+  }
+  
+  .brutalist-card:hover {
+    @apply -translate-x-[3px] -translate-y-[3px] shadow-[8px_8px_0px_#0D0D0D];
+  }
+
+  .brutalist-button {
+    @apply border-3 border-ink shadow-[5px_5px_0px_#0D0D0D] transition-all duration-150 font-display uppercase tracking-wider cursor-pointer active:translate-x-0 active:translate-y-0 active:shadow-none;
+  }
+
+  .brutalist-button:hover {
+    @apply -translate-x-[2px] -translate-y-[2px] shadow-[7px_7px_0px_#0D0D0D];
+  }
+
+  .nav-link {
+    @apply font-sans font-bold text-[12px] text-white uppercase tracking-[0.1em] px-3.5 py-2 border-2 border-transparent transition-colors duration-150;
+  }
+
+  .nav-link:hover {
+    @apply border-amber text-amber;
+  }
+
+  .nav-link.active {
+    @apply border-b-3 border-b-amber text-amber;
+  }
+}
+
+.border-3 {
+  border-width: 3px;
+}
+
+.line-height-09 {
+  line-height: 0.9;
+}
+
+.terminal-line {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+@keyframes thinking {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.animate-thinking {
+  animation: thinking 1.5s infinite;
+}
+
